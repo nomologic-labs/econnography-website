@@ -11,6 +11,8 @@ import Link from "next/link";
 import { ArticleBannerDescription } from "@/components/ArticleBannerDescription";
 import { ArticleViewTracker } from "@/components/ArticleViewTracker";
 import { LiveViewCount } from "@/components/LiveViewCount";
+import { ArticleStructuredData } from "@/components/ArticleStructuredData";
+import { absoluteUrl, createPageMetadata, IS_INDEXABLE } from "@/lib/site";
 
 type Props = { params: { slug: string } };
 
@@ -21,10 +23,12 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const article = getArticleBySlug(params.slug);
   if (!article) return {};
-  return {
+  return createPageMetadata({
     title: article.title,
-    description: article.description || undefined,
-  };
+    description: article.description || "Editorial economics and finance analysis.",
+    pathname: `/articles/${encodeURIComponent(article.slug)}`,
+    imagePath: getHeroSrc(article.slug, article.hasHero),
+  });
 }
 
 export default function ArticlePage({ params }: Props) {
@@ -32,6 +36,8 @@ export default function ArticlePage({ params }: Props) {
   if (!article) notFound();
 
   const hero = getHeroSrc(article.slug, article.hasHero);
+  const canonicalUrl = absoluteUrl(`/articles/${encodeURIComponent(article.slug)}`);
+  const imageUrl = absoluteUrl(hero);
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: areaTitle(article.area), href: areaHref(article.area) },
@@ -42,6 +48,9 @@ export default function ArticlePage({ params }: Props) {
     <InternalPageChrome breadcrumbs={breadcrumbs}>
       <ArticleViewTracker slug={article.slug} />
       <article>
+        {IS_INDEXABLE && canonicalUrl ? (
+          <ArticleStructuredData article={article} canonicalUrl={canonicalUrl} imageUrl={imageUrl} />
+        ) : null}
         <header className="mx-auto max-w-3xl">
           <Link
             href={areaHref(article.area)}

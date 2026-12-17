@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { InternalPageChrome } from "@/components/BreadcrumbsTrail";
-import { EDITORIAL_EMAIL } from "@/lib/site";
+import { createPageMetadata, EDITORIAL_EMAIL } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contact Us",
-};
+  description: "Contact Econography for editorial inquiries, corrections, and partnerships.",
+  pathname: "/contact",
+});
 
 export default function ContactPage() {
   return (

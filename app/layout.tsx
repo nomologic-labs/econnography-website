@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Providers } from "@/components/providers";
 import { BackToTop } from "@/components/BackToTop";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { absoluteUrl, indexingMetadata, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,11 +21,24 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  ...(SITE_URL ? { metadataBase: SITE_URL } : {}),
   title: {
-    default: "Econography",
-    template: "%s · Econography",
+    default: SITE_NAME,
+    template: `%s · ${SITE_NAME}`,
   },
-  description: "Editorial economics and finance analysis.",
+  description: SITE_DESCRIPTION,
+  ...indexingMetadata(),
+  openGraph: {
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    siteName: SITE_NAME,
+    ...(absoluteUrl("/") ? { url: absoluteUrl("/")! } : {}),
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

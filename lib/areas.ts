@@ -1,4 +1,4 @@
-export const AREAS = ["economics-reviews", "finance-reviews"] as const;
+export const AREAS = ["economics-reviews", "finance-reviews", "student-analysis"] as const;
 
 export type AreaSlug = (typeof AREAS)[number];
 
@@ -12,8 +12,21 @@ export function areaTitle(slug: AreaSlug): string {
       return "Economics Reviews";
     case "finance-reviews":
       return "Finance Reviews";
+    case "student-analysis":
+      return "Student Analysis";
     default:
       return slug;
+  }
+}
+
+export function areaDescription(slug: AreaSlug): string {
+  switch (slug) {
+    case "economics-reviews":
+      return "Analysis and reviews focused on macro and microeconomic themes, markets, and policy tradeoffs.";
+    case "finance-reviews":
+      return "Corporate finance, capital markets, and institutional dynamics—explained with an editorial lens.";
+    case "student-analysis":
+      return "Student-written economic and financial analysis, research, and explainers.";
   }
 }
 

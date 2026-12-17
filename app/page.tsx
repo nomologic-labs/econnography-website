@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { FeatureArticle } from "@/components/FeatureArticle";
 import { SidebarArticleCard } from "@/components/SidebarArticleCard";
 import { ArticleListItemRow } from "@/components/ArticleListItemRow";
@@ -5,6 +6,12 @@ import { HomeRefreshOnReturn } from "@/components/HomeRefreshOnReturn";
 import { HomeShareSection } from "@/components/HomeShareSection";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
 import { getFeaturedAndRest } from "@/lib/articles";
+import { createPageMetadata, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+
+export const metadata: Metadata = {
+  ...createPageMetadata({ title: SITE_NAME, description: SITE_DESCRIPTION, pathname: "/" }),
+  title: { absolute: SITE_NAME },
+};
 
 export const dynamic = "force-dynamic";
 

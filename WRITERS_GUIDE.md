@@ -191,8 +191,11 @@ Use only one of these:
 
 - `"Economics Reviews"`
 - `"Finance Reviews"`
+- `"Student Analysis"`
 
 Do not invent new area names.
+
+Use `"Student Analysis"` for student-created economics or finance research, explainers, and analytical writing. Use the two review sections for the publication's regular economics or finance coverage.
 
 ### `description`
 
@@ -385,7 +388,7 @@ The current website can:
 - publish articles written in Markdown
 - show one hero image at the top of each article
 - show images inside article text
-- place articles into two sections: Economics Reviews and Finance Reviews
+- place articles into three sections: Economics Reviews, Finance Reviews, and Student Analysis
 - display article summaries on the homepage and section pages
 - calculate reading time automatically
 - count article views automatically
@@ -397,7 +400,7 @@ The current website can:
 
 The current website also has some important limitations.
 
-- Only two article areas exist right now: `Economics Reviews` and `Finance Reviews`.
+- Only three article areas exist right now: `Economics Reviews`, `Finance Reviews`, and `Student Analysis`.
 - The hero image must be named exactly `hero.jpg`.
 - There is no writer-controlled author field.
 - There is no draft field for hiding an unfinished article.
@@ -470,7 +473,7 @@ Before saving an article, confirm all of the following:
 - My article text is in `index.md`.
 - My hero image is named exactly `hero.jpg`.
 - My in-article images are in the same article folder.
-- My `area` is either `Economics Reviews` or `Finance Reviews`.
+- My `area` is one of `Economics Reviews`, `Finance Reviews`, or `Student Analysis`.
 - My `date` uses the `YYYY-MM-DD` format.
 - My `description` is short, factual, and clear.
 - I did not edit any file outside `content`.

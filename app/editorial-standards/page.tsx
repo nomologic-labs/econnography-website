@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { InternalPageChrome } from "@/components/BreadcrumbsTrail";
+import { createPageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Editorial standards",
-};
+  description: "Econography's editorial standards for accuracy, corrections, and independence.",
+  pathname: "/editorial-standards",
+});
 
 export default function EditorialStandardsPage() {
   return (

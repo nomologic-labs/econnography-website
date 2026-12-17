@@ -7,6 +7,7 @@ import { areaHref, areaTitle } from "@/lib/areas";
 const links = [
   { href: areaHref("economics-reviews"), label: areaTitle("economics-reviews") },
   { href: areaHref("finance-reviews"), label: areaTitle("finance-reviews") },
+  { href: areaHref("student-analysis"), label: areaTitle("student-analysis") },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact Us" },
 ] as const;

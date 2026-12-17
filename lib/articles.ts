@@ -1,8 +1,7 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import type { AreaSlug } from "./areas";
-import { normalizeArea } from "./areas";
+import { AREAS, normalizeArea, type AreaSlug } from "./areas";
 import { getViewCountMap } from "./views";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
@@ -157,14 +156,15 @@ export function getHomepageSelection(): {
   if (all.length === 0) return { main: null, spotlight: [], latestAnalysis: [] };
 
   const selected = all.slice(0, 4);
-  const hasEconomics = selected.some((a) => a.area === "economics-reviews");
-  const hasFinance = selected.some((a) => a.area === "finance-reviews");
+  const missingAreas = AREAS.filter((area) => !selected.some((article) => article.area === area));
 
-  if (!(hasEconomics && hasFinance)) {
-    const missingArea = hasEconomics ? "finance-reviews" : "economics-reviews";
-    const fallback = all.find((a, idx) => idx >= 4 && a.area === missingArea);
-    if (fallback) selected[selected.length - 1] = fallback;
-  }
+  missingAreas.forEach((area, index) => {
+    const fallback = all.find(
+      (article) => article.area === area && !selected.some((selectedArticle) => selectedArticle.slug === article.slug)
+    );
+    const replacementIndex = selected.length - 1 - index;
+    if (fallback && replacementIndex >= 0) selected[replacementIndex] = fallback;
+  });
 
   const main = selected[0] ?? null;
   const spotlight = selected.slice(1, 3);
